@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Coin Alert",
+  "version": "1.0",
+  "description": "An extension to alert coin updates",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "notifications",
+    "tabs",
+    "alarms",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://api.binance.com/*",
+    "https://fapi.binance.com/*",
+    "https://www.federalreserve.gov/*",
+    "https://changehero.io/*",
+    "https://www.altrady.com/*",
+    "https://www.investing.com/*",
+    "https://bloomingbit.io/*",
+    "https://cryptobriefing.com/*",
+    "https://www.bitget.com/*",
+    "https://www.kucoin.com/*",
+    "https://tokenomist.ai/*",
+    "https://www.mexc.com/*",
+    "https://crypto-corner.com/*",
+    "https://www.theblock.co/*",
+    "https://www.coinglass.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.coinglass.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}

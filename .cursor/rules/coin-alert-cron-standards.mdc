@@ -1,0 +1,24 @@
+---
+description: Coin Alert cronjob implementation standards
+alwaysApply: true
+---
+
+# Coin Alert Cron Standards
+
+- Keep cron logic deterministic and idempotent: one run must produce one report snapshot.
+- Never hardcode API secrets in source; use Keychain on macOS (`security find-generic-password`) and document required service/account keys.
+- Any external API section must have graceful fallback (`N/A`) so the report still renders when one source fails.
+- Preserve the 6-section report contract exactly; do not silently rename headers or reorder sections.
+- Write both machine-readable and human-readable outputs:
+  - JSON: `latest_bulletin.json`
+  - Text: `latest_bulletin.txt`
+- Keep notification concise (summary only), full content stays in file outputs.
+- For market numbers, format consistently:
+  - price: `$1,234.56`
+  - percent: `+1.23%` / `-1.23%`
+  - missing values: `N/A`
+- Before finalizing edits, run syntax validation for changed runtime files (for Python: `python -m py_compile ...`).
+- If adding a new data source, include:
+  - source URL/host constants,
+  - parsing fallback path,
+  - one-line summary mapped to a specific report section.
